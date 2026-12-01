@@ -1,0 +1,2 @@
+# AXI4-Lite-Slave-with-Synchronous-FIFO-Peripheral
+Verilog-based AXI4-Lite slave peripheral integrated with a 32-bit synchronous FIFO. Features memory-mapped control and status registers, programmable thresholds, FIFO level monitoring, and overflow/underflow detection. Includes clock-enable and sleep-control logic, with RTL simulation in Vivado and FPGA implementation on the Nexys A7 Artix-7 board.
