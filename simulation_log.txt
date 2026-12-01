@@ -1,0 +1,241 @@
+==================================================
+RESET TEST
+==================================================
+RESET PASSED
+
+==================================================
+T1: WRITE THRESHOLD HIGH = 5
+==================================================
+[WRITE] addr=0x0c | data=0x00000005 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x0c | rdata=0x00000005 | fifo_data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 |
+              T1 PASSED
+
+==================================================
+T2: WRITE THRESHOLD LOW = 2
+==================================================
+[WRITE] addr=0x10 | data=0x00000002 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x10 | rdata=0x00000002 | fifo_data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 |
+              T2 PASSED
+
+==================================================
+T3: FIRST FIFO WRITE
+==================================================
+[WRITE] addr=0x14 | data=0xa1b2c3d4 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=1 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+T3 PASSED
+
+==================================================
+T4: FIRST FIFO READ
+==================================================
+[WRITE] addr=0x00 | data=0x00000002 | level=0 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0xa1b2c3d4 | fifo_data=0xa1b2c3d4 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 |
+T4 PASSED
+
+==================================================
+T5: UNDERFLOW TEST
+==================================================
+[WRITE] addr=0x00 | data=0x00000002 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=1 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0xa1b2c3d4 | fifo_data=0xa1b2c3d4 | level=0 | full=0 | empty=1 | overflow=0 | underflow=1 |
+T5 PASSED
+[WRITE] addr=0x00 | data=0x00000010 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+T5b PASSED - underflow cleared
+
+==================================================
+T6: WRITE 3 FIFO VALUES
+==================================================
+[WRITE] addr=0x14 | data=0x11111111 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=1 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x14 | data=0x22222222 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x14 | data=0x33333333 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=3 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+xsim: Time (s): cpu = 00:01:17 ; elapsed = 00:00:38 . Memory (MB): peak = 1260.246 ; gain = 14.254
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'axi4_lite_sync_fifo_top_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+launch_simulation: Time (s): cpu = 00:02:19 ; elapsed = 00:01:58 . Memory (MB): peak = 1260.246 ; gain = 14.254
+run 100000ns
+[WRITE] addr=0x00 | data=0x00000000 | level=3 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+T6 PASSED
+
+==================================================
+T7: VERIFY FIFO ORDER
+==================================================
+[WRITE] addr=0x00 | data=0x00000002 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x11111111 | fifo_data=0x11111111 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 |
+T7A PASSED
+[WRITE] addr=0x00 | data=0x00000002 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x22222222 | fifo_data=0x22222222 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 |
+T7B PASSED
+[WRITE] addr=0x00 | data=0x00000002 | level=0 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x33333333 | fifo_data=0x33333333 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 |
+T7C PASSED
+
+==================================================
+T8: FILL FIFO TO LEVEL 7
+==================================================
+[WRITE] addr=0x14 | data=0x00000001 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=1 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x14 | data=0x00000002 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x14 | data=0x00000003 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=3 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=3 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x14 | data=0x00000004 | level=3 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x14 | data=0x00000005 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x14 | data=0x00000006 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x14 | data=0x00000007 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=7 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=7 | full=1 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+FIFO LEVEL = 7
+FIFO FULL  = 1
+T8 PASSED
+
+==================================================
+T9: OVERFLOW TEST
+==================================================
+[WRITE] addr=0x14 | data=0xffffffff | level=7 | full=1 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=7 | full=1 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=7 | full=1 | empty=0 | overflow=1 | underflow=0 | clk_en=1 | power_en=1 |
+FIFO LEVEL   = 7
+FIFO FULL    = 1
+FIFO OVERFLOW= 1
+T9 PASSED
+[WRITE] addr=0x00 | data=0x00000008 | level=7 | full=1 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=7 | full=1 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+T9b PASSED - overflow cleared
+
+==================================================
+T10: ALMOST FULL TEST
+==================================================
+T10 PASSED
+
+==================================================
+T11: READ FROM FULL FIFO
+==================================================
+[WRITE] addr=0x00 | data=0x00000002 | level=6 | full=1 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x00000001 | fifo_data=0x00000001 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 |
+T11 PASSED
+
+==================================================
+T12: VERIFY LEVEL AFTER READ
+==================================================
+T12 PASSED
+
+==================================================
+T13: CLOCK GATING TEST
+==================================================
+Level before T13 = 6
+[WRITE] addr=0x00 | data=0x00000002 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x00000002 | fifo_data=0x00000002 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 |
+[WRITE] addr=0x00 | data=0x00000002 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x00000003 | fifo_data=0x00000003 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 |
+Level after drain = 4 (expect 4)
+T13a PASSED - clk_en=0 when idle
+[WRITE] addr=0x14 | data=0x11111111 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+T13b PASSED - clk_en pulsed high during a real write
+Level after write = 5 (expect 5, >= threshold_high)
+T13c PASSED - clk_en held high by interrupt while idle
+[WRITE] addr=0x14 | data=0x22222222 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+T13 restore PASSED - level=6
+
+==================================================
+T14: POWER GATING TEST
+==================================================
+[WRITE] addr=0x00 | data=0x00000004 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=0 |
+T14a PASSED - power_en deasserted on sleep_req
+[WRITE] addr=0x14 | data=0xbbbbbbbb | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=0 |
+[WRITE] addr=0x00 | data=0x00000005 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=0 |
+[WRITE] addr=0x00 | data=0x00000004 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=0 |
+T14b PASSED - FIFO did not change while asleep
+[WRITE] addr=0x00 | data=0x00000000 | level=6 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+T14c PASSED - power_en reasserted on wake
+
+==================================================
+T15: ALMOST EMPTY TEST
+==================================================
+[WRITE] addr=0x00 | data=0x00000002 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x00000004 | fifo_data=0x00000004 | level=5 | full=0 | empty=0 | overflow=0 | underflow=0 |
+[WRITE] addr=0x00 | data=0x00000002 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x00000005 | fifo_data=0x00000005 | level=4 | full=0 | empty=0 | overflow=0 | underflow=0 |
+[WRITE] addr=0x00 | data=0x00000002 | level=3 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=3 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x00000006 | fifo_data=0x00000006 | level=3 | full=0 | empty=0 | overflow=0 | underflow=0 |
+[WRITE] addr=0x00 | data=0x00000002 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=0 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x00000007 | fifo_data=0x00000007 | level=2 | full=0 | empty=0 | overflow=0 | underflow=0 |
+Current FIFO LEVEL = 2
+T15 PASSED
+
+==================================================
+T16: EMPTY FIFO
+==================================================
+[WRITE] addr=0x00 | data=0x00000002 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x11111111 | fifo_data=0x11111111 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 |
+[WRITE] addr=0x00 | data=0x00000002 | level=0 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x22222222 | fifo_data=0x22222222 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 |
+T16 PASSED
+
+==================================================
+T17: FINAL UNDERFLOW
+==================================================
+[WRITE] addr=0x00 | data=0x00000002 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=1 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0x22222222 | fifo_data=0x22222222 | level=0 | full=0 | empty=1 | overflow=0 | underflow=1 |
+T17 PASSED
+[WRITE] addr=0x00 | data=0x00000010 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+T17b PASSED - underflow cleared
+
+==================================================
+T18: SLEEP REQ TEST
+==================================================
+[WRITE] addr=0x00 | data=0x00000004 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=0 |
+sleep_req=1 | power_en(top)=0 | power_en(fifo)=0
+T18a PASSED - power_en deasserted on sleep_req
+[WRITE] addr=0x14 | data=0xdeadbeef | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=0 |
+[WRITE] addr=0x00 | data=0x00000005 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=0 |
+[WRITE] addr=0x00 | data=0x00000004 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=0 |
+T18b PASSED - FIFO did not change while asleep
+[WRITE] addr=0x00 | data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+sleep_req=0 | power_en(top)=1
+T18c PASSED - power_en reasserted on wake
+[WRITE] addr=0x14 | data=0xcafef00d | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000001 | level=1 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=1 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+T18d PASSED - FIFO write succeeded after wake
+[WRITE] addr=0x00 | data=0x00000002 | level=0 | full=0 | empty=0 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[WRITE] addr=0x00 | data=0x00000000 | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 | clk_en=1 | power_en=1 |
+[READ ] addr=0x14 | rdata=0xcafef00d | fifo_data=0xcafef00d | level=0 | full=0 | empty=1 | overflow=0 | underflow=0 |
+
+==================================================
+ALL INTEGRATION TESTS COMPLETED
+==================================================
+$finish called at time : 4656 ns : File "C:/Users/mathe/Desktop/Final_Mini_Project_1/axi4_lite_fifo_slave_pheripheral/axi4_lite_fifo_slave_pheripheral.srcs/sim_1/new/axi4_lite_sync_fifo_top_tb.v" Line 747
